@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Placement Prediction</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            color: #263445;
+        }
+
+        header {
+            background: linear-gradient(135deg, #173b6c, #2878b5);
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #173b6c;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5edf5;
+            padding-bottom: 10px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #2878b5;
+        }
+
+        .predict-btn {
+            width: 100%;
+            padding: 15px;
+            background: #173b6c;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .predict-btn:hover {
+            background: #2878b5;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .placed {
+            display: block !important;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .not-placed {
+            display: block !important;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🎓 Student Placement Prediction System</h1>
+        <p>Machine Learning Based Placement Prediction</p>
+    </header>
+
+    <div class="container">
+
+        <form id="placementForm">
+
+            <div class="section">
+                <h2>Personal Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="M">Male</option>
+                            <option value="F">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workex">Work Experience</label>
+                        <select id="workex" name="workex" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Academic Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="ssc_p">SSC Percentage</label>
+                        <input type="number" id="ssc_p" name="ssc_p"
+                               min="0" max="100" step="0.01"
+                               value="80" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ssc_b">SSC Board</label>
+                        <select id="ssc_b" name="ssc_b">
+                            <option value="Central">Central</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hsc_p">HSC Percentage</label>
+                        <input type="number" id="hsc_p" name="hsc_p"
+                               min="0" max="100" step="0.01"
+                               value="75" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hsc_b">HSC Board</label>
+                        <select id="hsc_b" name="hsc_b">
+                            <option value="Central">Central</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hsc_s">HSC Stream</label>
+                        <select id="hsc_s" name="hsc_s">
+                            <option value="Science">Science</option>
+                            <option value="Commerce">Commerce</option>
+                            <option value="Arts">Arts</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="degree_p">Degree Percentage</label>
+                        <input type="number" id="degree_p" name="degree_p"
+                               min="0" max="100" step="0.01"
+                               value="70" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="degree_t">Degree Type</label>
+                        <select id="degree_t" name="degree_t">
+                            <option value="Sci&Tech">Science & Technology</option>
+                            <option value="Comm&Mgmt">Commerce & Management</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="etest_p">Employability Test Percentage</label>
+                        <input type="number" id="etest_p" name="etest_p"
+                               min="0" max="100" step="0.01"
+                               value="85" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialisation">MBA Specialisation</label>
+                        <select id="specialisation" name="specialisation">
+                            <option value="Mkt&Fin">Marketing & Finance</option>
+                            <option value="Mkt&HR">Marketing & HR</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mba_p">MBA Percentage</label>
+                        <input type="number" id="mba_p" name="mba_p"
+                               min="0" max="100" step="0.01"
+                               value="65" required>
+                    </div>
+
+                </div>
+            </div>
+
+            <button type="submit" class="predict-btn">
+                Predict Placement
+            </button>
+
+        </form>
+
+        <div id="result"></div>
+
+    </div>
+
+    <footer>
+        <p>Student Placement Prediction System | Final Year Project</p>
+        <p>Machine Learning Based Prediction</p>
+    </footer>
+
+    <script>
+        
+document.getElementById("placementForm")
+    .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const result = document.getElementById("result");
+
+        result.className = "";
+        result.style.display = "block";
+        result.textContent = "Predicting placement...";
+
+        // Collect form values
+        const formData = new FormData(this);
+        const studentData = Object.fromEntries(formData.entries());
+
+        // Convert percentage values into numbers
+        const numericFields = [
+            "ssc_p", "hsc_p", "degree_p", "etest_p", "mba_p"
+        ];
+
+        numericFields.forEach(field => {
+            studentData[field] = Number(studentData[field]);
+        });
+
+        try {
+            // Send student details to Flask
+            const response = await fetch("/predict", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(studentData)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Prediction failed.");
+            }
+
+            // Display actual model prediction
+            result.textContent = data.message;
+
+            if (data.prediction === 1) {
+                result.className = "placed";
+            } else {
+                result.className = "not-placed";
+            }
+
+        } catch (error) {
+            result.className = "";
+            result.style.display = "block";
+            result.style.background = "#fee2e2";
+            result.style.color = "#991b1b";
+            result.textContent = "Error: " + error.message;
+        }
+    });
+
+    </script>
+
+</body>
+</html>
